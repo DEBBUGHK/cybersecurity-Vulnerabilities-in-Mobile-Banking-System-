@@ -1,48 +1,3 @@
-function doughnutChart(){
-     // Chart.js - Doughnut chart for vulnerability distribution
-     document.addEventListener('DOMContentLoaded', function () {
-        const ctx = document.getElementById('vulnChart').getContext('2d');
-        new Chart(ctx, {
-          type: 'doughnut',
-          data: {
-            labels: [
-              'Insecure Data Storage',
-              'Man-in-the-Middle',
-              'Weak Authentication',
-              'Reverse Engineering',
-              'Broken Cryptography',
-              'Improper Session Handling'
-            ],
-            datasets: [{
-              label: 'Prevalence',
-              data: [35, 25, 20, 10, 5, 5],
-              backgroundColor: [
-                '#f4a261',
-                '#2a9d8f',
-                '#0a2540',
-                '#e76f51',
-                '#2d3e50',
-                '#8d99ae'
-              ],
-              borderWidth: 1
-            }]
-          },
-          options: {
-            responsive: true,
-            plugins: {
-              legend: {
-                position: 'bottom',
-              },
-              tooltip: {
-                callbacks: {
-                  label: (context) => `${context.label}: ${context.raw}%`
-                }
-              }
-            }
-          }
-        });
-      });
-}
 
 function barChat(){
     // Chart.js initialization
@@ -97,5 +52,4 @@ function barChat(){
         });
       });
 }
-doughnutChart();
 barChat();

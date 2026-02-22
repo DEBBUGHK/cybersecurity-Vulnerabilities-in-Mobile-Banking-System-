@@ -13,3 +13,5 @@ function toggleTip(element) {
     element.classList.toggle('completed');
 }
 
+menu_toggle(); 
+toggleTip();
