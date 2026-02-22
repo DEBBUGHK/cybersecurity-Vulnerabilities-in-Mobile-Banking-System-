@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources - Mobile Banking Security</title>
+  <!-- Font Awesome for icons -->
+  <script src="./script/main.js" async></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="./style/style.css">
+  <link rel="stylesheet" href="./style/responsive.css"> 
+  <link rel="stylesheet" href="./style/theme.css"> 
+  <style>
+    /* ===== PAGE HEADER ===== */
+    .page-header {
+      background-color: var(--primary);
+      color: var(--text-light);
+      padding: 3rem 0;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    /* ===== RESOURCES SECTIONS ===== */
+    .resources-section {
+      padding: 4rem 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.5rem;
+    }
+
+    .section-title i {
+      color: var(--accent);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: 1.5rem;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      color: var(--secondary);
+      margin-bottom: 1.5rem;
+      flex: 1;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-top: auto;
+      transition: var(--transition);
+    }
+
+    .card-link:hover {
+      color: var(--accent);
+      gap: 0.75rem;
+    }
+
+    .download-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      background-color: var(--bg-light);
+      border-radius: var(--border-radius);
+      margin-bottom: 1rem;
+      transition: var(--transition);
+    }
+
+    .download-item:hover {
+      background-color: #e9ecef;
+    }
+
+    .download-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .download-info i {
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    .download-info h4 {
+      color: var(--primary);
+    }
+
+    .download-info p {
+      font-size: 0.9rem;
+      color: var(--secondary);
+    }
+
+    .download-btn {
+      background-color: var(--primary);
+      color: var(--text-light);
+      padding: 0.5rem 1rem;
+      border-radius: var(--border-radius);
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .download-btn:hover {
+      background-color: var(--accent);
+      color: var(--text-dark);
+    }
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        background-color: var(--primary);
+        padding: 1rem;
+        gap: 1rem;
+        text-align: center;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .download-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .download-btn {
+        align-self: flex-start;
+      }
+
+      .footer-links {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-shield-alt"></i> MobileBankSec
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vulnerabilities.html">Vulnerabilities</a></li>
+        <li><a href="prevention.html">Prevention</a></li>
+        <li><a href="resources.html" class="active">Resources</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">☰</div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1>Resources & Tools</h1>
+        <p>Curated links, downloads, and references to deepen your knowledge.</p>
+      </div>
+    </section>
+
+    <!-- Resources Content -->
+    <section class="resources-section">
+      <div class="container">
+        <!-- External Links -->
+        <h2 class="section-title"><i class="fas fa-external-link-alt"></i> External Links</h2>
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>OWASP Mobile Top 10</h3>
+            <p>The authoritative list of the most critical mobile security risks.</p>
+            <a href="https://owasp.org/www-project-mobile-top-10/" target="_blank" class="card-link">Visit <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="card">
+            <div class="card-icon"><i class="fas fa-university"></i></div>
+            <h3>NCSC Mobile Guidance</h3>
+            <p>UK National Cyber Security Centre's advice for mobile device security.</p>
+            <a href="https://www.ncsc.gov.uk/collection/mobile-device-guidance" target="_blank" class="card-link">Visit <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="card">
+            <div class="card-icon"><i class="fas fa-lock"></i></div>
+            <h3>SANS Mobile Security</h3>
+            <p>Research papers and whitepapers on mobile app security.</p>
+            <a href="https://www.sans.org/cyber-security-courses/mobile-device-security/" target="_blank" class="card-link">Visit <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Downloads -->
+        <h2 class="section-title"><i class="fas fa-download"></i> Downloads</h2>
+        <div class="download-item">
+          <div class="download-info">
+            <i class="fas fa-file-pdf"></i>
+            <div>
+              <h4>Mobile Banking Security Checklist (PDF)</h4>
+              <p>A one-page summary of prevention tips for users and developers.</p>
+            </div>
+          </div>
+          <a href="assets/docs/prevention-checklist.pdf" class="download-btn" download><i class="fas fa-download"></i> Download</a>
+        </div>
+        <div class="download-item">
+          <div class="download-info">
+            <i class="fas fa-file-pdf"></i>
+            <div>
+              <h4>OWASP Mobile Testing Guide (PDF)</h4>
+              <p>Comprehensive guide for testing mobile app security.</p>
+            </div>
+          </div>
+          <a href="assets/docs/owasp-mstg.pdf" class="download-btn" download><i class="fas fa-download"></i> Download</a>
+        </div>
+        <div class="download-item">
+          <div class="download-info">
+            <i class="fas fa-file-alt"></i>
+            <div>
+              <h4>Secure Coding Cheat Sheet</h4>
+              <p>Quick reference for developers to avoid common pitfalls.</p>
+            </div>
+          </div>
+          <a href="assets/docs/secure-coding-cheatsheet.pdf" class="download-btn" download><i class="fas fa-download"></i> Download</a>
+        </div>
+
+        <!-- Tools -->
+        <h2 class="section-title"><i class="fas fa-tools"></i> Security Tools</h2>
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon"><i class="fas fa-search"></i></div>
+            <h3>MobSF</h3>
+            <p>Mobile Security Framework - automated pen-testing for Android and iOS.</p>
+            <a href="https://github.com/MobSF/Mobile-Security-Framework-MobSF" target="_blank" class="card-link">Explore <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="card">
+            <div class="card-icon"><i class="fas fa-bug"></i></div>
+            <h3>QARK</h3>
+            <p>Quick Android Review Kit - static analysis tool for Android.</p>
+            <a href="https://github.com/linkedin/qark" target="_blank" class="card-link">Explore <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="card">
+            <div class="card-icon"><i class="fas fa-network-wired"></i></div>
+            <h3>Burp Suite</h3>
+            <p>Web vulnerability scanner, useful for testing mobile app APIs.</p>
+            <a href="https://portswigger.net/burp" target="_blank" class="card-link">Explore <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="card">
+            <div class="card-icon"><i class="fas fa-code"></i></div>
+            <h3>APKTool</h3>
+            <p>A tool for reverse engineering Android apps.</p>
+            <a href="https://ibotpeaches.github.io/Apktool/" target="_blank" class="card-link">Explore <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Further Reading -->
+        <h2 class="section-title"><i class="fas fa-book-open"></i> Further Reading</h2>
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon"><i class="fas fa-newspaper"></i></div>
+            <h3>Recent Research Papers</h3>
+            <p>Collection of academic papers on mobile banking vulnerabilities.</p>
+            <a href="#" class="card-link">Browse <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="card">
+            <div class="card-icon"><i class="fas fa-blog"></i></div>
+            <h3>Industry Blogs</h3>
+            <p>Follow security blogs from NCC Group, NowSecure, etc.</p>
+            <a href="#" class="card-link">Read <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="card">
+            <div class="card-icon"><i class="fas fa-video"></i></div>
+            <h3>Conference Talks</h3>
+            <p>Watch talks from Black Hat, DEF CON on mobile security.</p>
+            <a href="#" class="card-link">Watch <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2026 MobileBankSec. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

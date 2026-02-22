@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prevention - Mobile Banking Security</title>
+  <script src="./script/main.js" async></script>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="./style/theme.css">
+  <link rel="stylesheet" href="./style/style.css">
+  <link rel="stylesheet" href="./style/responsive.css">
+  <style>    
+    /* ===== PAGE HEADER ===== */
+    .page-header {
+      background-color: var(--primary);
+      color: var(--text-light);
+      padding: 3rem 0;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    /* ===== PREVENTION SECTIONS ===== */
+    .prevention-section {
+      padding: 4rem 0;
+    }
+
+    .prevention-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .prevention-card {
+      background: #fff;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: 2rem;
+    }
+
+    .prevention-card h2 {
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.8rem;
+    }
+
+    .prevention-card h2 i {
+      color: var(--accent);
+      font-size: 2rem;
+    }
+
+    .tip-list {
+      list-style: none;
+    }
+
+    .tip-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding: 0.75rem;
+      border-radius: var(--border-radius);
+      background-color: var(--bg-light);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .tip-item:hover {
+      background-color: #e9ecef;
+    }
+
+    .tip-item.completed {
+      opacity: 0.7;
+      background-color: #d4edda;
+      text-decoration: line-through;
+    }
+
+    .tip-item.completed .tip-icon {
+      color: var(--success);
+    }
+
+    .tip-icon {
+      font-size: 1.25rem;
+      color: var(--primary);
+      min-width: 1.5rem;
+      text-align: center;
+    }
+
+    .tip-content {
+      flex: 1;
+    }
+
+    .tip-title {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .tip-desc {
+      font-size: 0.95rem;
+      color: var(--secondary);
+    }
+
+    .dev-note {
+      background-color: #e7f1ff;
+      border-left: 4px solid var(--primary);
+      padding: 1rem;
+      margin-top: 2rem;
+      border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    }
+
+    .dev-note i {
+      color: var(--primary);
+      margin-right: 0.5rem;
+    }
+
+    /* ===== CALL TO ACTION ===== */
+    .cta-mini {
+      background-color: var(--accent);
+      color: var(--text-dark);
+      text-align: center;
+      padding: 3rem 1rem;
+      margin-top: 2rem;
+      border-radius: var(--border-radius);
+    }
+
+    .cta-mini h3 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--border-radius);
+      font-weight: 600;
+      transition: var(--transition);
+      margin: 0.5rem;
+      background-color: var(--primary);
+      color: var(--text-light);
+      border: 2px solid var(--primary);
+    }
+
+    .btn:hover {
+      background-color: transparent;
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-shield-alt"></i> MobileBankSec
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vulnerabilities.html">Vulnerabilities</a></li>
+        <li><a href="prevention.html" class="active">Prevention</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">☰</div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1>Prevention Strategies</h1>
+        <p>Practical steps to secure your mobile banking experience – for users and developers.</p>
+      </div>
+    </section>
+
+    <!-- Prevention Grid -->
+    <section class="prevention-section">
+      <div class="container">
+        <div class="prevention-grid">
+          <!-- For Users Column -->
+          <div class="prevention-card">
+            <h2><i class="fas fa-user-lock"></i> For Users</h2>
+            <ul class="tip-list" id="user-tips">
+              <li class="tip-item" onclick="toggleTip(this)">
+                <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                <div class="tip-content">
+                  <span class="tip-title">Use strong, unique passwords</span>
+                  <p class="tip-desc">Avoid reusing passwords across sites. Use a password manager.</p>
+                </div>
+              </li>
+              <li class="tip-item" onclick="toggleTip(this)">
+                <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                <div class="tip-content">
+                  <span class="tip-title">Enable two-factor authentication (2FA)</span>
+                  <p class="tip-desc">Add an extra layer of security with SMS, authenticator app, or biometrics.</p>
+                </div>
+              </li>
+              <li class="tip-item" onclick="toggleTip(this)">
+                <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                <div class="tip-content">
+                  <span class="tip-title">Only download official banking apps</span>
+                  <p class="tip-desc">Use official app stores and verify the developer.</p>
+                </div>
+              </li>
+              <li class="tip-item" onclick="toggleTip(this)">
+                <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                <div class="tip-content">
+                  <span class="tip-title">Keep OS and apps updated</span>
+                  <p class="tip-desc">Install security patches promptly.</p>
+                </div>
+              </li>
+              <li class="tip-item" onclick="toggleTip(this)">
+                <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                <div class="tip-content">
+                  <span class="tip-title">Avoid public Wi-Fi for banking</span>
+                  <p class="tip-desc">Use a VPN if you must, or stick to cellular data.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- For Developers Column -->
+          <div class="prevention-card">
+            <h2><i class="fas fa-code"></i> For Developers</h2>
+            <ul class="tip-list" id="dev-tips">
+              <li class="tip-item" onclick="toggleTip(this)">
+                <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                <div class="tip-content">
+                  <span class="tip-title">Encrypt local storage</span>
+                  <p class="tip-desc">Use Android Keystore / iOS Keychain for sensitive data.</p>
+                </div>
+              </li>
+              <li class="tip-item" onclick="toggleTip(this)">
+                <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                <div class="tip-content">
+                  <span class="tip-title">Implement certificate pinning</span>
+                  <p class="tip-desc">Prevent man-in-the-middle attacks by pinning server certificates.</p>
+                </div>
+              </li>
+              <li class="tip-item" onclick="toggleTip(this)">
+                <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                <div class="tip-content">
+                  <span class="tip-title">Obfuscate code</span>
+                  <p class="tip-desc">Make reverse engineering harder with tools like ProGuard.</p>
+                </div>
+              </li>
+              <li class="tip-item" onclick="toggleTip(this)">
+                <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                <div class="tip-content">
+                  <span class="tip-title">Regular penetration testing</span>
+                  <p class="tip-desc">Conduct security assessments and fix vulnerabilities.</p>
+                </div>
+              </li>
+              <li class="tip-item" onclick="toggleTip(this)">
+                <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                <div class="tip-content">
+                  <span class="tip-title">Secure communication</span>
+                  <p class="tip-desc">Use HTTPS with TLS 1.2+ and validate server certificates.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="dev-note">
+              <i class="fas fa-info-circle"></i>
+              <strong>Pro tip:</strong> Follow OWASP Mobile Security Testing Guide for comprehensive best practices.
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Call to Action -->
+        <div class="cta-mini">
+          <h3>Want a printable checklist?</h3>
+          <p>Download our one-page summary of prevention tips.</p>
+          <a href="assets/docs/prevention-checklist.pdf" class="btn" download><i class="fas fa-download"></i> Download PDF</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2026 MobileBankSec. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Toggle tip completion (visual only, no storage)
+    function toggleTip(element) {
+      element.classList.toggle('completed');
+    }
+  </script>
+</body>
+</html>

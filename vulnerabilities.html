@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vulnerabilities - Mobile Banking Security</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Chart.js for the chart -->
+  <script src="./script/main.js" async></script>
+  <script src="./script/chart.js" async></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="./style/style.css">
+  <link rel="stylesheet" href="./style/responsive.css"> 
+  <link rel="stylesheet" href="./style/theme.css"> 
+  <style>
+    /* ===== PAGE HEADER ===== */
+    .page-header {
+      background-color: var(--primary);
+      color: var(--text-light);
+      padding: 3rem 0;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    /* ===== CHART SECTION ===== */
+    .chart-section {
+      padding: 4rem 0 2rem;
+      background-color: var(--bg-light);
+      text-align: center;
+    }
+
+    .chart-section h2 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 2rem;
+    }
+
+    .chart-container {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .chart-note {
+      margin-top: 1rem;
+      font-style: italic;
+      color: var(--secondary);
+    }
+
+    /* ===== VULNERABILITIES LIST ===== */
+    .vuln-section {
+      padding: 3rem 0 5rem;
+    }
+
+    .vuln-item {
+      background: #fff;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      transition: var(--transition);
+    }
+
+    .vuln-item:hover {
+      box-shadow: 0 8px 12px rgba(0,0,0,0.1);
+    }
+
+    .vuln-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .vuln-icon {
+      font-size: 2.5rem;
+      color: var(--accent);
+      min-width: 3rem;
+      text-align: center;
+    }
+
+    .vuln-title {
+      font-size: 1.5rem;
+      color: var(--primary);
+      flex: 1;
+    }
+
+    .risk-badge {
+      padding: 0.25rem 1rem;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .risk-high {
+      background-color: var(--danger);
+      color: #fff;
+    }
+
+    .risk-medium {
+      background-color: var(--warning);
+      color: var(--text-dark);
+    }
+
+    .risk-low {
+      background-color: var(--success);
+      color: #fff;
+    }
+
+    .vuln-description {
+      margin-bottom: 1rem;
+      color: var(--secondary);
+      padding-left: 4rem;
+    }
+
+    .vuln-details {
+      margin-left: 4rem;
+      background-color: var(--bg-light);
+      border-radius: var(--border-radius);
+      padding: 0.5rem 1rem;
+    }
+
+    .vuln-details summary {
+      cursor: pointer;
+      color: var(--primary);
+      font-weight: 600;
+      padding: 0.5rem 0;
+    }
+
+    .vuln-details summary i {
+      margin-right: 0.5rem;
+      color: var(--accent);
+    }
+
+    .vuln-details p {
+      margin-top: 0.5rem;
+      padding: 0.5rem;
+      background-color: #fff;
+      border-radius: var(--border-radius);
+      color: var(--secondary);
+    }
+
+    /* ===== NOTE / FURTHER READING ===== */
+    .note-box {
+      background-color: #e7f1ff;
+      border-left: 5px solid var(--primary);
+      padding: 1.5rem;
+      border-radius: var(--border-radius);
+      margin-top: 3rem;
+    }
+
+    .note-box i {
+      color: var(--primary);
+      margin-right: 0.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--border-radius);
+      font-weight: 600;
+      transition: var(--transition);
+      margin-top: 1rem;
+      background-color: var(--primary);
+      color: var(--text-light);
+    }
+
+    .btn:hover {
+      background-color: var(--accent);
+      color: var(--text-dark);
+    }
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        background-color: var(--primary);
+        padding: 1rem;
+        gap: 1rem;
+        text-align: center;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .vuln-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .vuln-description,
+      .vuln-details {
+        padding-left: 0;
+        margin-left: 0;
+      }
+
+      .footer-links {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-shield-alt"></i> MobileBankSec
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vulnerabilities.html" class="active">Vulnerabilities</a></li>
+        <li><a href="prevention.html">Prevention</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">☰</div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1>Mobile Banking Vulnerabilities</h1>
+        <p>Detailed overview of the most critical security flaws in mobile banking apps.</p>
+      </div>
+    </section>
+
+    <!-- Chart Section -->
+    <section class="chart-section">
+      <div class="container">
+        <h2>Vulnerability Prevalence</h2>
+        <div class="chart-container">
+          <canvas id="vulnChart"></canvas>
+        </div>
+        <p class="chart-note">Based on a 2024 analysis of 50 popular mobile banking apps.</p>
+      </div>
+    </section>
+
+    <!-- Vulnerabilities List -->
+    <section class="vuln-section">
+      <div class="container">
+        <!-- Item 1 -->
+        <div class="vuln-item">
+          <div class="vuln-header">
+            <div class="vuln-icon"><i class="fas fa-database"></i></div>
+            <h3 class="vuln-title">Insecure Data Storage</h3>
+            <span class="risk-badge risk-high">High</span>
+          </div>
+          <div class="vuln-description">
+            <p>Sensitive information such as passwords, tokens, or personal data is stored unencrypted on the device. Malware or a thief with physical access can retrieve this data.</p>
+          </div>
+          <details class="vuln-details">
+            <summary><i class="fas fa-code"></i> Technical details</summary>
+            <p>Examples: Storing credentials in SharedPreferences (Android) or NSUserDefaults (iOS) without encryption. Use Android Keystore / iOS Keychain for secrets.</p>
+          </details>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="vuln-item">
+          <div class="vuln-header">
+            <div class="vuln-icon"><i class="fas fa-exchange-alt"></i></div>
+            <h3 class="vuln-title">Man-in-the-Middle (MitM)</h3>
+            <span class="risk-badge risk-high">High</span>
+          </div>
+          <div class="vuln-description">
+            <p>Communication between the app and server is intercepted, often over insecure Wi-Fi. Attackers can steal credentials or inject malicious data.</p>
+          </div>
+          <details class="vuln-details">
+            <summary><i class="fas fa-code"></i> Technical details</summary>
+            <p>Causes: Missing certificate pinning, accepting all certificates, using HTTP instead of HTTPS. Implement pinning and use TLS 1.2+.</p>
+          </details>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="vuln-item">
+          <div class="vuln-header">
+            <div class="vuln-icon"><i class="fas fa-lock-open"></i></div>
+            <h3 class="vuln-title">Weak Authentication</h3>
+            <span class="risk-badge risk-high">High</span>
+          </div>
+          <div class="vuln-description">
+            <p>Poor password policies, lack of multi-factor authentication, or weak biometric implementation make accounts easy to compromise.</p>
+          </div>
+          <details class="vuln-details">
+            <summary><i class="fas fa-code"></i> Technical details</summary>
+            <p>Examples: No lockout after failed attempts, insecure "remember me" tokens, using BiometricManager without fallback checks. Enforce 2FA and secure token storage.</p>
+          </details>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="vuln-item">
+          <div class="vuln-header">
+            <div class="vuln-icon"><i class="fas fa-code"></i></div>
+            <h3 class="vuln-title">Reverse Engineering</h3>
+            <span class="risk-badge risk-medium">Medium</span>
+          </div>
+          <div class="vuln-description">
+            <p>Attackers decompile the app to extract hardcoded keys, algorithms, or business logic, then clone or abuse the app.</p>
+          </div>
+          <details class="vuln-details">
+            <summary><i class="fas fa-code"></i> Technical details</summary>
+            <p>Lack of code obfuscation (ProGuard, DexGuard) or root/jailbreak detection. Use obfuscation, integrity checks, and environment detection.</p>
+          </details>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="vuln-item">
+          <div class="vuln-header">
+            <div class="vuln-icon"><i class="fas fa-cogs"></i></div>
+            <h3 class="vuln-title">Improper Session Handling</h3>
+            <span class="risk-badge risk-medium">Medium</span>
+          </div>
+          <div class="vuln-description">
+            <p>Sessions don't expire properly, tokens are stored insecurely, or multiple devices are not managed, allowing session hijacking.</p>
+          </div>
+          <details class="vuln-details">
+            <summary><i class="fas fa-code"></i> Technical details</summary>
+            <p>Using long-lived tokens, not invalidating on logout, predictable session IDs. Implement short-lived tokens and secure token storage.</p>
+          </details>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="vuln-item">
+          <div class="vuln-header">
+            <div class="vuln-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3 class="vuln-title">Broken Cryptography</h3>
+            <span class="risk-badge risk-high">High</span>
+          </div>
+          <div class="vuln-description">
+            <p>Using weak or deprecated algorithms (e.g., MD5, SHA1), hardcoded keys, or improper initialization vectors.</p>
+          </div>
+          <details class="vuln-details">
+            <summary><i class="fas fa-code"></i> Technical details</summary>
+            <p>Examples: ECB mode for encryption, predictable keys. Use strong algorithms (AES-GCM, RSA-OAEP) and secure key generation.</p>
+          </details>
+        </div>
+
+        <!-- Note / Further reading -->
+        <div class="note-box">
+          <i class="fas fa-info-circle fa-2x" style="float: left; margin-right: 1rem;"></i>
+          <p style="font-weight: 600;">For a complete list, refer to the OWASP Mobile Top 10. This page highlights the most common issues in mobile banking apps.</p>
+          <a href="https://owasp.org/www-project-mobile-top-10/" target="_blank" class="btn"><i class="fas fa-external-link-alt"></i> Read OWASP Mobile Top 10</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2026 MobileBankSec. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

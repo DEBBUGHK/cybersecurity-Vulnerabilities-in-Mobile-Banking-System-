@@ -1,0 +1,19 @@
+
+    /* ===== RESET & BASE (same as index) ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+    --primary: #0a2540;                             /*Header, buttons, links*/
+    --secondary: #2d3e50;                           /*backgrounds, cards*/
+    --accent: #f4a261;                              /*call-to-action, important notes*/
+    --bg-light: #f8f9fa;                            /*content area*/
+    --text-dark: #212529;                           /*main text for body*/
+    --text-light: #f8f9fa;                          /*main text for headers*/
+    --success: #2a9d8f;                             /*prevention tips*/                 
+    --border-radius: 8px;
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}

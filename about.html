@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Mobile Banking Security</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="./style/theme.css">
+  <link rel="stylesheet" href="./style/style.css">
+  <link rel="stylesheet" href="./style/responsive.css">
+  <style>   
+    /* ===== ABOUT PAGE STYLES ===== */
+    .page-header {
+      background-color: var(--primary);
+      color: var(--text-light);
+      padding: 3rem 0;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .about-section {
+      padding: 4rem 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-size: 1.8rem;
+    }
+
+    .about-text p {
+      margin-bottom: 1rem;
+      color: var(--secondary);
+    }
+
+    .about-image {
+      text-align: center;
+    }
+
+    .about-image i {
+      font-size: 12rem;
+      color: var(--accent);
+      opacity: 0.8;
+    }
+
+    .mission-box {
+      background-color: var(--bg-light);
+      border-left: 5px solid var(--accent);
+      padding: 2rem;
+      margin: 3rem 0;
+      border-radius: var(--border-radius);
+    }
+
+    .mission-box h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .team-card {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: 2rem;
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .team-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: white;
+    }
+
+    .team-info h3 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .team-info p {
+      color: var(--secondary);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-shield-alt"></i> MobileBankSec
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vulnerabilities.html">Vulnerabilities</a></li>
+        <li><a href="prevention.html">Prevention</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">☰</div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1>About This Project</h1>
+        <p>Understanding the mission to make mobile banking safer for everyone.</p>
+      </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="about-section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text">
+            <h2>Our Mission</h2>
+            <p>Mobile banking has revolutionized how we manage money, but it also introduced new security challenges. This project aims to educate both consumers and developers about the most critical vulnerabilities in mobile banking applications and how to mitigate them.</p>
+            <p>Based on the OWASP Mobile Top 10 and real-world case studies, we provide clear, actionable information to help protect sensitive financial data from cyber threats.</p>
+          </div>
+          <div class="about-image">
+            <i class="fas fa-lock"></i>
+          </div>
+        </div>
+
+        <div class="mission-box">
+          <h3>Why This Matters</h3>
+          <p>With the rise of mobile-first banking, cybercriminals are increasingly targeting apps and their users. Weaknesses in app code, insecure communication, and poor user practices can lead to account takeover, data breaches, and financial loss. Our goal is to bridge the knowledge gap and empower users and developers to build a safer mobile ecosystem.</p>
+        </div>
+
+        <!-- Author / Team Section (optional) -->
+        <div class="team-card">
+          <div class="team-avatar">
+            <i class="fas fa-user-shield"></i>
+          </div>
+          <div class="team-info">
+            <h3>Project Author</h3>
+            <p><strong>Michael Ugochukwu</strong> – Cybersecurity researcher and a Web Developer with over 5 years of experience in mobile application security. Michael has contributed to several open-source security tools and regularly speaks at industry conferences about secure coding practices.</p>
+            <p><i class="fas fa-envelope" style="color: var(--accent);"></i> michaelugo796@gmail.com</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2026 MobileBankSec. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

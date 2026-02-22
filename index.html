@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Banking Security</title>
+  <script src="./script/main.js" async></script>
+  <script src="./script/chart.js" async></script>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Chart.js for statistics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="./style/style.css">
+  <link rel="stylesheet" href="./style/responsive.css"> 
+  <link rel="stylesheet" href="./style/theme.css"> 
+  <style>
+    /* ===== HERO SECTION ===== */
+.hero {
+  background: linear-gradient(rgba(10, 37, 64, 0.85), rgba(10, 37, 64, 0.85)), url('https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+  color: var(--text-light);
+  text-align: center;
+  padding: 5rem 1rem;
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  transition: var(--transition);
+  margin: 0.5rem;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--text-light);
+  border: 2px solid var(--primary);
+}
+
+.btn-primary:hover {
+  background-color: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-secondary {
+  background-color: var(--accent);
+  color: var(--text-dark);
+  border: 2px solid var(--accent);
+}
+
+.btn-secondary:hover {
+  background-color: transparent;
+  color: var(--accent);
+}
+
+/* ===== STATISTICS SECTION ===== */
+.statistics {
+  padding: 4rem 0;
+  background-color: var(--bg-light);
+  text-align: center;
+}
+
+.statistics h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: var(--primary);
+}
+
+.chart-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ===== FEATURED VULNERABILITIES ===== */
+.featured {
+  padding: 4rem 0;
+}
+
+.featured h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: var(--primary);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  padding: 2rem 1.5rem;
+  transition: var(--transition);
+  text-align: center;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+}
+
+.card i {
+  font-size: 3rem;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.card h3 {
+  margin-bottom: 1rem;
+  color: var(--primary);
+}
+
+.card p {
+  color: var(--secondary);
+}
+
+/* ===== CALL TO ACTION ===== */
+.cta {
+  background-color: var(--primary);
+  color: var(--text-light);
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.cta h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.cta p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+}
+
+.btn-cta {
+  background-color: var(--accent);
+  color: var(--text-dark);
+  border: none;
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+}
+
+.btn-cta:hover {
+  background-color: #e76f51;
+  transform: scale(1.05);
+}
+</style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-shield-alt"></i> MobileBankSec
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="vulnerabilities.html">Vulnerabilities</a></li>
+        <li><a href="prevention.html">Prevention</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">☰</div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Are Your Mobile Banking Credentials Really Safe?</h1>
+        <p>Explore the hidden threats and how to protect your finances.</p>
+        <div class="cta-buttons">
+          <a href="vulnerabilities.html" class="btn btn-primary">Learn Vulnerabilities</a>
+          <a href="prevention.html" class="btn btn-secondary">Protect Yourself</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics Section (Chart) -->
+    <section class="statistics">
+      <div class="container">
+        <h2>Mobile Banking Vulnerabilities at a Glance</h2>
+        <div class="chart-container">
+          <canvas id="vulnChart1"></canvas>
+        </div>
+        <p style="margin-top: 1rem; color: var(--secondary);">*Based on OWASP Mobile Top 10 2024 data</p>
+      </div>
+    </section>
+
+    <!-- Featured Vulnerabilities Cards -->
+    <section class="featured">
+      <div class="container">
+        <h2>Top Mobile Banking Threats</h2>
+        <div class="card-grid">
+          <div class="card">
+            <i class="fas fa-database"></i>
+            <h3>Insecure Data Storage</h3>
+            <p>Sensitive information left unprotected on the device can be accessed by malicious apps.</p>
+          </div>
+          <div class="card">
+            <i class="fas fa-exchange-alt"></i>
+            <h3>Man-in-the-Middle</h3>
+            <p>Attackers intercept communication between the app and server, especially on public Wi-Fi.</p>
+          </div>
+          <div class="card">
+            <i class="fas fa-lock-open"></i>
+            <h3>Weak Authentication</h3>
+            <p>Poor password policies or lack of multi-factor authentication make accounts easy to compromise.</p>
+          </div>
+          <div class="card">
+            <i class="fas fa-code"></i>
+            <h3>Reverse Engineering</h3>
+            <p>Attackers decompile the app to find hardcoded keys or exploit business logic.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+      <div class="container">
+        <h2>Download Our Prevention Checklist</h2>
+        <p>Get a step-by-step guide to secure your mobile banking experience.</p>
+        <a href="assets/docs/checklist.pdf" class="btn btn-cta" download>Download PDF <i class="fas fa-download"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2026 MobileBankSec. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    
+  </script>
+</body>
+</html>
